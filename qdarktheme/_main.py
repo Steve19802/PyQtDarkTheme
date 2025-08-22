@@ -15,9 +15,9 @@ _proxy_style = None
 def _apply_style(app, additional_qss: str | None, **kargs) -> None:
     from qdarktheme._proxy_style import QDarkThemeStyle
 
-    stylesheet = load_stylesheet(**kargs)
-    if additional_qss is not None:
-        stylesheet += additional_qss
+    stylesheet = load_stylesheet(additional_qss=additional_qss, **kargs)
+    #if additional_qss is not None:
+    #    stylesheet += additional_qss
     app.setStyleSheet(stylesheet)
 
     app.setPalette(
@@ -30,7 +30,8 @@ def _apply_style(app, additional_qss: str | None, **kargs) -> None:
     )
 
     global _proxy_style
-    if _proxy_style is None:
+    #if _proxy_style is None:
+    if True:
         _proxy_style = QDarkThemeStyle()
         app.setStyle(_proxy_style)
 

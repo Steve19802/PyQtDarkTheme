@@ -102,6 +102,7 @@ def load_stylesheet(
     theme: str = "dark",
     corner_shape: str = "rounded",
     custom_colors: dict[str, str | dict[str, str]] | None = None,
+    additional_qss: str | None = None,
     *,
     default_theme: str = "dark",
 ) -> str:
@@ -185,6 +186,9 @@ def load_stylesheet(
     get_cash_root_path(__version__).mkdir(parents=True, exist_ok=True)
 
     stylesheet = _resources.stylesheets.TEMPLATE_STYLESHEET
+    if additional_qss:
+        stylesheet += additional_qss
+
     try:
         from qdarktheme.qtpy.QtCore import QCoreApplication
 
